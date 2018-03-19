@@ -70,4 +70,4 @@ dbxml-6.0.xx/xerces-c-src/src
 |xerces-c_3.dll|xerces-c_3D.dll|
 |xqilla23.dll|xqilla23d.dll|
 
-응용프로그램에서 필요한 헤더 파일과 라이브러리를 사용하는지 확인하는 좋은 방법은 응용 프로그램 프로젝트 파일의 템플릿으로 `Berkeley DB XML`예제 프로젝트(`dbxml/build_windows/dbxml_example*`) 중 하나를 사용하는 것이다.
+응용프로그램에서 필요한 헤더 파일과 라이브러리를 사용하는지 확인하는 좋은 방법은 응용 프로그램 프로젝트 파일의 템플릿으로 `Berkeley DB XML`예제 프로젝트(`dbxml`/`build_windows`/`dbxml_example`*) 중 하나를 사용하는 것이다.
