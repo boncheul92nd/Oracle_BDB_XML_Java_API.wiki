@@ -46,3 +46,28 @@ dbxml-6.0.xx/dbxml/include
 dbxml-6.0.xx/db-6.1.26/build_windows
 dbxml-6.0.xx/xerces-c-src/src
 ```
+
+`Berkeley DB XML`빌드는 응용프로그램을 `dbxml-6.0.xx/lib`에 링크해야 하는 라이브러리를 배치한다. 이 디렉토리에는 `Release` 및 `Debug .lib`파일이 모두 들어있다. `Berkeley DB XML`인터페이스만 사용하는 응용프로그램은 `Berkeley DB` 또는 `Xerces C++`인터페이스를 사용하는 경우해당 라이브러리와도 링크해야 한다.
+
+`Berkeley DB XML`배포한의 중요한 라이브러리 파일 이름은 다음과 같다(배포판과 일치하도록 버전 번호를 수정해야 할 수도 있음).
+
+|***Release Build*** |***Debug Build*** |
+|-------------|-----------|
+|libdbxml60.lib|libdbxml60d.lib|
+|libdb61.lib|libdb61d.lib|
+|xerces-c_3.lib|xerces-c_3D.lib|
+
+## Berkeley DB XML DLL 이름 및 위치
+
+`Berkeley DB XML`빌드 프로세스는 `DLL` 및 실행 파일을 릴리스 빌드의 경우 `dbxml-6.0.xx/bin`에, 디버그 빌드의 경우 `dbxml-6.0.xx/bin/debug`에 배치한다. 헤더 파일 및 `.lib`파일과 달리 모든 라이브러리 `DLL`은 런타임에 응용 프로그램의 `PATH` 환경 변수에서 사용할 수 있어야 한다.
+
+`Berkeley DB XML`응용 프로그램에 필요한 `DLL`은 다음과 같다(배포판에 맞게 버전 번호를 수정해야 할 수도 있음).
+
+|***Release Build*** |***Debug Build*** |
+|-------------|-----------|
+|libdbxml60.dll|libdbxml60d.dll|
+|libdb61.dll|libdb61d.dll|
+|xerces-c_3.dll|xerces-c_3D.dll|
+|xqilla23.dll|xqilla23d.dll|
+
+응용프로그램에서 필요한 헤더 파일과 라이브러리를 사용하는지 확인하는 좋은 방법은 응용 프로그램 프로젝트 파일의 템플릿으로 `Berkeley DB XML`예제 프로젝트(`dbxml/build_windows/dbxml_example*`) 중 하나를 사용하는 것이다.
