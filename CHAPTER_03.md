@@ -16,6 +16,6 @@ dbxml-6.0.xx/dbxml/src/{perl,python}.
     
     `Berkeley DB`는 범용 데이터베이스 툴킷이다. 이번 버클리 DB XML릴리스에는 `Berkeley DB 6.1.x`릴리스가 포함되어 있으며 버클리 DB 4.3.28 릴리스 이상이 필요하다.
 
-* **`Xerces`**
+* **`[Xerces](http://xerces.apache.org/xerces-c/index.html)`**
 
     `Xerces`는 `Apache`에서 `XML`구문 분석 기술 및 `DOM`을 구현한 것이다. 빌드에는 `Xerces`의 소스 릴리스가 필요하며 바이너리 릴리스는 필요하지 않다. 이 버클리 DB XML 버전은 `Xerces-C 3.1.2`를 번들로 제공하며 `Xerces 3.0.1`이상이 필요하다.
