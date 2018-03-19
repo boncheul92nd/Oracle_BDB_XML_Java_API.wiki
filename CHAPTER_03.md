@@ -27,3 +27,22 @@ dbxml-6.0.xx/dbxml/src/{perl,python}.
 * [**`ZLIB`**](http://www.zlib.net)
  
     `ZLIB`은 오픈 소스 압축 라이브러리이다. 이번 버클리 DB XML 릴리즈는 `ZLIB 1.2.3`의 바이너리 릴리즈를 번들로 제공한다. `Wholedoc`컨테이너 압축이 필요하지 않은 경우에는 필요하지 않다.
+
+## Windows에서 Berkeley DB XML 사용
+
+`Berkeley DB XML`을 사용하는 응용 프로그램은 `Berkeley DB XML`, `Berkeley DB`, `XQilla` 및 `Xerces C++`의 네 가지 라이브러리를 사용한다. 컴파일 할 때 이러한 패키지의 일부 포함 파일을 사용할 수 있어야 하며 응용프로그램을 연결할 때 라이브러리가 포함되어야 한다.
+
+응용프로그램을 실행할 때 각 `DLL`은 `PATH`의 디렉토리에서 사용할 수 있어야 한다. `Windows/system32`와 같이 `PATH`에 이미 있는 디렉토리에 `DLL`을 복사하거나 `PATH`변수에 `DLL`중 하나를 포함하는 각 디렉토리를 추가하여 이 작업을 수행할 수 있다. `Berkeley DB XML`의 기본 빌드는 이 프로세스를 단순화하기 위해 모든 라이브러리 `DLL`을 단일 디렉토리에 배치한다.
+
+## Berkeley DB XML include File 위치
+
+일반적인 `Berkeley DB XML`응용 프로그램에는 `Berkeley DB XML` 및 `Berkeley DB`의 `include 파일`만 필요하다. 응용프로그램이 `Xerces C++`라이브러리의 인터페이스를 사용하는 경우에는 `Xerces 헤더파일`도 포함해야 한다.
+
+다음은 `Berkeley DB XML`배포에 필요할 수 있는 파일들의 위치이다. `include 파일`은 빌드 중에 복사된다. 빌드가 성공적이거나 바이너리 배포본을 가지고 있다면 첫 번째 위치만 필요하다. 배포본과 일치하도록 버전 번호를 수정해야 할 수도 있다.
+
+```
+dbxml-6.0.xx/include
+dbxml-6.0.xx/dbxml/include
+dbxml-6.0.xx/db-6.1.26/build_windows
+dbxml-6.0.xx/xerces-c-src/src
+```
