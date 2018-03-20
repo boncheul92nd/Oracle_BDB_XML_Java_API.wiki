@@ -92,7 +92,7 @@ File envHome = new File("/export1/testEnv");
 try {
     EnvironmentConfig envConf = new EnvironmentConfig();
     envConf.setAllowCreate(true);         // 만약 환경이 존재하지 않으면
-                                          // 작성하시오
+                                          // 작성함
     envConf.setInitializeCache(true);     // 공유 메모리 영역을 켠다
     envConf.setInitializeLocking(true);   // 잠금 하위 시스템을 켠다
     envConf.setInitializeLogging(true);   // 로깅 하위 시스템을 켠다
