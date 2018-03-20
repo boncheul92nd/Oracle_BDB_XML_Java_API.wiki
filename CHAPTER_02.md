@@ -72,8 +72,8 @@ import com.sleepycat.db.EnvironmentConfig;
 import com.sleepycat.dbxml.XmlManager;
 import com.sleepycat.dbxml.XmlException;
 
-class doDbXml
-{
+class doDbXml {
+
     public static void main(String args[]) throws Throwable {
 
         Environment myEnv = null;
@@ -115,8 +115,8 @@ import com.sleepycat.db.EnvironmentConfig;
 import com.sleepycat.dbxml.XmlManager;
 import com.sleepycat.dbxml.XmlException;
 
-class doDbXml
-{
+class doDbXml {
+
     public static void main(String args[]) throws Throwable {
 
         Environment myEnv = null;
