@@ -128,4 +128,11 @@ DBXML_HOME/docs/index.html
 
 즉, `BDB XML`은 현재 다음 라이브러리를 사용한다:
 
+* [***Berkeley DB***](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/downloads/index.html)
+
+    `Berkeley DB`는 `BDB XML`에 대한 기본적인 데이터베이스 지원을 제공한다. `BDB XML`은 `Berkeley DB`버전 4.3 이상을 지원한다.
+
+* [***Xerces***](http://xerces.apache.org/xerces-c/index.html)
+
+    `Xerece`는 `BDB XML`이 `XML`데이터 구문 분석에 사용하는 `DOM` 및 `SOX`지원을 제공한다. `BDB XML`에는 `Xerces  3.0.1`이상이 필요하다.
 
