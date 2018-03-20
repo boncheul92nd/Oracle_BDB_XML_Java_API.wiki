@@ -1,4 +1,4 @@
-# Berkeley DB XML 소개
+# 1장 Berkeley DB XML 소개
 
 `BDB XML`은 `XML`형식의 문서를 저장하고 검색할 수 있도록 특별히 설계된 내장 데이터베이스이다. 수성 경력이 있는 `Berkeley DB`를 기반으로 구축된 `BDB XML`은 `XQuery`를 사용하여 수백만 건의 `XML`문서에 대한 효율적인 질의를 제공한다. `XQuery`는 `XML`문서의 일부를 조사하고 검색하도록 설계된 쿼리 언어이다. 
 
