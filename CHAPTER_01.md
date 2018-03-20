@@ -136,3 +136,18 @@ DBXML_HOME/docs/index.html
 
     `Xerece`는 `BDB XML`이 `XML`데이터 구문 분석에 사용하는 `DOM` 및 `SOX`지원을 제공한다. `BDB XML`에는 `Xerces  3.0.1`이상이 필요하다.
 
+* [***XQilla***](http://xqilla.sourceforge.net/HomePage)
+
+    이 라이브러리는 `BDB XML`의 `XQuery`지원을 제공한다.
+
+* [***ZLIB***](http://www.zlib.net)
+
+    이 라이브러리는 `BDB XML`의 압축을 ㅈ원하는데 사용된다. 이 라이브러리는 `BDB XML`을 컴파일 할 때 `Zlib`지원을 끌 수 있다는 점에서 선택 사항이다.
+
+`BDB XML`패키지는 `BDB XML`을 빌드하고 사용하느데 필요한 모든 라이브러리와 함께 제공된다.
+
+## BDB XML 애플리케이션 구현 및 실행
+
+특정 플랫폼/컴파일러을 위한 `BDB XML`애플리케이션을 빌드하고 실행하는 방법에 대한 정보는 `BDB XML`배포판의 `docs` 디렉토리에서 사용할 수 있는 빌드 지침을 참조하거나 최신 빌드 지침을 아래에서 찾을 수 있다:
+
+http://docs.oracle.com/cd/E17276_01/html//toc.htm
