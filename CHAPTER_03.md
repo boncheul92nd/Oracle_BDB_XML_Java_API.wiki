@@ -226,3 +226,93 @@ try {
 } 
 ```
 
+### 컨테이너 관리
+
+`BDB XML`에서는 `XML`문서를 컨테이너에 저장한다. 컨테이너는 메타 데이터와 색인을 포함하여 문서와 관련된 모든 데이터를 포함하는 디스크상의 파일이다.
+
+컨테이너를 만들고 열려면 `XmlManager.createContainer()`를 사용한다. 컨테이너가 생성되면 다시 컨테이너에 `createContainer()`를 사용할 수 없다. 대신 `XmlManager.openContainer()`를 사용하여 간단하게 연다.
+
+`XmlManager.existsContainer()`메서드를 사용하여 컨테이너의 존재 여부를 테스트할 수 있다. 이 메소드는 닫힌 컨테이너에서 사용해야 한다. 명명된 파일이 `BDB XML`컨테이너가 아니면 `0`을 반환한다. 그렇지 않으면 기본 데이터베이스 형식 번호를 반환한다.
+
+또는 `openContainer()`를 호출하여 컨테이너를 만들고 열도록 하고 컨테이너를 만들 수 있도록 필요한 속성을 전달할 수 있다(컨테이너 열기 속성에 대한 정보는 다음 섹션 참조).
+
+컨테이너를 여러 번 열 수 있다. 컨테이너를 열 때마다 해당 컨테이너에 대한 참조 카운트 핸들을 받는다.
+
+`XmlContainer.close()`를 호출하여 컨테이너를 닫는다. 컨테이너의 마지막 핸들이 닫힐 때까지 컨테이너가 실제로 닫히지 않는다.
+
+예를 들어 :
+
+```java
+
+package dbxml.gettingStarted;
+
+import com.sleepycat.dbxml.XmlContainer;
+import com.sleepycat.dbxml.XmlException;
+import com.sleepycat.dbxml.XmlManager;
+
+...
+
+XmlManager myManager = null;
+XmlContainer myContainer = null;
+XmlContainer myContainer2 = null;
+
+try {
+
+    myManager = new XmlManager();
+
+    // 컨테이너를 연다. 현재 존재하지 않으면 생성하시오.
+    myContainer = myManager.createContainer("/export/xml/myContainer.bdbxml");
+
+    // 컨테이너의 두 번째 핸들을 얻는다. 이 컨테이너는 마지막 핸들이 닫힐 때 닫히게 된다.
+     myContainer2 = myManager.openContainer("/export/xml/myContainer.bdbxml");
+} catch (XmlException e) {
+    // 예외처리가 여기에 옴
+} finally {
+    try {
+        if (myContainer != null) {
+            myContainer.close();
+        }
+        if (myContainer2 != null) {
+            myContainer2.close();
+        }
+        if (myManager != null) {
+            myManager.close();
+        }
+    } catch (XmlException ce) {
+        // 예외처리가 여기에 옴
+    }
+} 
+```
+
+### 컨테이너 속성
+
+컨테이너를 만들거나 열 때 컨테이너의 다양한 동작을 제어할 수 있는 많은 속성이 있다. 다음은 `BDB XML`어플리케이션에서 일반적으로 사용되는 속성이다. 사용가능한 속성의 전체 목록은 Javadoc을 참조하시오.
+
+* `XmlContainerConfig.setAllowCreate()`
+
+    컨테이너 및 모든 기본 데이터베이스를 작성하게 한다. `XmlManager.createContainer()`호출시 이 속성을 지정할 필요는 없다. 또한 컨테이너가 아직 작서되지 않은 경우에 `XmlManager.openContainer()`에 대해 지정해야 한다. 
+
+* `XmlContainer.setExclusiveCreate()`
+
+    컨테이너가 이미 존재하면 컨테이너 작성이 실패한다. `XmlManager.createContainer()`호출 시 이 속성을 지정할 필요는 없다. `XmlConfainerConfig.setAllowCreate()`도 사용되지 않는 한 이 속성은 의미가 없다.
+
+* `XmlContainerConfig.setReadOnly()`
+
+    컨테이너는 읽기 전용으로 열린다.
+
+* `XmlContainerConfig.setAllowValidation()`
+
+    문서를 컨테이너에 로드 할 때 유효성 검사를 한다. 기본 동작은 문서의 유효성을 검사하지 않는다.
+
+* `XmlContainerConfig.setIndexNodes()`
+
+    컨테이너의 인덱스가 노드(이 속성이 `on`으로 설정된 경우)또는 도큐먼트(이 속성이 `off`으로 설정된 경우)를 반환할지 여부를 결정한다.
+
+    기본 인덱싱 유형은 작성중인 컨테이너의 유형에 따라 결정된다. `NodeContainer`타입의 컨테이너를 만드는 경우 이 속성은 기본적으로 `on`으로 설정된다. `WholedocContainer`타입의 컨테이너의 경우 이 특성은 기본적으로 `off`로 설정된다.
+
+    기존 컨테이너에서 이 등록 정보를 변경하려면 새 색인 유형이 적용되기 위해 컨테이너를 재 인덱싱해야 한다.
+
+* `XmlContainerConfig.setTransactional()`
+
+    컨테이너는 트랜잭션을 지원한다. 자세한 `Berkeley DB XML`트랜잭션 처리 시작 설명서를 참조하시오.
+
