@@ -32,3 +32,14 @@
 
 1. 어떻게든 컨테이너에 얻을 도큐먼트를 얻는다. 이렇게 하려면 내용에 대한 입력 스트림을 만들거나 `XML`도큐먼트를 문자열 객체로 로드할 수 있다. 또는 도큐먼트를 `XmlDocument`개체로 로드 한 다음 `XmlContainer.putDocument()`에 `XmlDocument`개체를 제공할 수 있다. 이렇게 하면 입력 스트림이나 문자열을 사용하여 `XmlDocument`개체에 문서를 제공하거나 이벤트 작성기를 사용하여 문서를 구성할 수 있다.
 
+2. 문서의 이름을 제공한다. 이 이름은 고유해야 한다. 그렇지 않으면 `BDB XML`이 `XmlException.UNIQUE_ERROR`를 발생시킨다.
+
+   `XmlDocument`개체를 사용하여 문서를 추가하는 경우 `XmlDocmuent.setName()`을 사용하여 문서의 이름을 설정한다. 그렇지 않으면 `XmlContainer.putDocument()`를 호출할 때 직접 이름을 설정할 수 있다.
+
+    명시적으로 문서의 이름을 설정하지 않으려면 `XmlDocumentConfig.setGeneratedName()`을 `true`로 설정한 다음 해당 객체를 `XmlContainer.putDocument()`에 전달할 수 있다. 이렇게 하면 `BDB XML`이 고유한 이름을 생성한다. 생성하는 이름은 고유한 값, 밑줄 및 문서의 이름(있는 경우)에 제공한 값을 연결한 것이다.
+
+예를 들면:
+
+```
+    myDocName_a
+```
