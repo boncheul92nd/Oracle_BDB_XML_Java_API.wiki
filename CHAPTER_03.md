@@ -328,4 +328,63 @@ try {
 
 * Node containers
 
+    `XmlDocuments`는 컨테이너에게 개별 노드로 저장된다. 즉, 기본 데이터베이스의 각 레코드에는 단일 리프 노드, 속성 및 속성 값(있는 경우) 및 텍스트 노드(있는 경우)가 들어있다. `BDB XML`은 또한 기본 데이터베이스에 저장된 개별 노드의 문서를 재구성하는데 필요한 정보를 유지한다.
+
+    이것이 기본 컨테이너 유형이다.
+
+    문서를 개별 노드로 저장하려면 `XmlContainerConfig.setNodeContainer()`를 `true`로 설정하시오.
+
+* Default container type
+
+    기본 컨테이너 유형이 사용된다. `XmlManager.setDefaultContainerType()`을 사용하여 기본 컨테이너 유형을 설정할 수 있다. 기본 컨테이너 유형을 설정하지 않으면 컨테이너는 노드 레벨 저장 영역을 사용한다.
+
+`NodeContainer`는 일반적으로 `WholedocContainer`보다 쿼리가 빠르다. 반면 `WholedocContainer`는 `BDB XML`이 개별 리프노드로 문서를 분해할 필요가 없으므로 `NodeContainer`보다 컨테이너에 문서 로딩 시간을 더 빠르게 수행할 수 있다. 같은 이유로 `WholedocContainer`는 동일한 이유로 전체 문서를 빠르게 검색할 수 있다. 문서를 다시 어셈블할 필요가 없다.
+
+이 때문에 다음 조건 중 하나가 참인 경우를 제외하고는 `NodeContainer`를 사용해야 한다.
+
+* 쿼리 성능보다 로드 성능이 중요할 때
+
+* 문서의 일부분이 아닌 전체 `XML`문서를 자주 검색하려고 한다.
+
+* 문서 크기가 너무 작어서 `NodeContainer`에서 제공하는 쿼리 이점이 무시할 만하거나 완전히 사라질 때. 이 임계 값에 도달하는 크기는 응용프로그램에서 사용할 수 있는 실제 리소스(메모리, CPU, 디스크속도)에 따라 달라진다.
+
+문서 크기가 메가바이트보다 큰 경향이 있는 경우 `WholedocContainer`를 사용하지 마시오. `WholedocContainer`는 작은 문서에 맞춰 조정되므로 문서가 커질수록 성능 저하가 심해진다.
+
+예를 들어:
+
+```java
+
+package dbxml.gettingStarted;
+
+import com.sleepycat.dbxml.XmlContainer;
+import com.sleepycat.dbxml.XmlException;
+import com.sleepycat.dbxml.XmlManager;
+
+...
+
+XmlManager myManager = null;
+XmlContainer myContainer = null;
+try {
+    myManager = new XmlManager();
+    myManager.setDefaultContainerType(XmlContainer.WholedocContainer);
     
+    // 컨테이너를 만들고 연다
+    myContainer = 
+        myManager.createContainer("/export/xml/myContainer.bdbxml");
+
+} catch (XmlException e) {
+    // 예외처리가 여기에 온다
+} finally {
+    try {
+        if (myContainer != null) {
+            myContainer.close();
+        }
+
+        if (myManager != null) {
+            myManager.close();
+        }
+    } catch (XmlException ce) {
+        // 예외처리가 여기에 온다
+    }
+} 
+```
