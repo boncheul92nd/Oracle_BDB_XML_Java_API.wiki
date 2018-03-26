@@ -43,3 +43,15 @@
     ```
     myDocName_a
     ```
+
+    여기서 `myDocName`은 문서에 설정한 이름이고 `a`는 `BDB XML`에 의해 생성된 고유의 값이다.
+
+    문서의 이름을 설정하지 않고 고유한 이름을 생성하도록 지정하면 `dbxml`이 이름의 접두사로 사용된다.
+
+    ```
+    dbxml_b
+    ```
+
+    문서의 이름을 설정하지 않고 `XmlDocumentConfig.setGenerateName(true)`을 사용하지 않으면 `BDB XML`은 `XmlException.UNIQUE_ERROR`를 발생시킨다.
+
+
