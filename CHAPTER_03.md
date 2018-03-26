@@ -388,3 +388,44 @@ try {
     }
 } 
 ```
+
+## 컨테이너 삭제 및 이름 바꾸기
+
+`XmlManager.removeContainer()`를 사용하여 컨테이너를 삭제할 수 있다. 열린 컨테이너를 제거하려고하면 오류가 발생한다.
+
+`XmlManager.renameContainer()`를 사용하여 컨테이너의 이름을 바꿀 수 있다. 열린 컨테이너의 이름을 바꾸려 들면 오류가 발생한다.
+
+예를 들면:
+
+```java
+
+package dbxml.gettingStarted;
+
+import com.sleepycat.dbxml.XmlException;
+import com.sleepycat.dbxml.XmlManager;
+
+...
+
+XmlManager myManager = null;
+try {
+    myManager = new XmlManager();
+
+    String currentName = "/export/xml/myContainer.bdbxml";
+    String newName = "/export2/xml/myContainer.bdbxml";
+
+    myManager.renameContainer(currentName, newName);
+
+    myManager.removeContainer(newName);
+
+} catch (XmlException e) {
+    // 예외처리가 여기에 온다
+} finally {
+    try {
+        if (myManager != null) {
+            myManager.close();
+        }
+    } catch (XmlException ce) {
+        // 예외처리가 여기에 온다
+    }
+} 
+```
