@@ -38,8 +38,8 @@
 
     명시적으로 문서의 이름을 설정하지 않으려면 `XmlDocumentConfig.setGeneratedName()`을 `true`로 설정한 다음 해당 객체를 `XmlContainer.putDocument()`에 전달할 수 있다. 이렇게 하면 `BDB XML`이 고유한 이름을 생성한다. 생성하는 이름은 고유한 값, 밑줄 및 문서의 이름(있는 경우)에 제공한 값을 연결한 것이다.
 
-예를 들면:
+    예를 들면:
 
-```
+    ```
     myDocName_a
-```
+    ```
