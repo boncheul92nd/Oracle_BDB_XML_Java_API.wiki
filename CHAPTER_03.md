@@ -196,15 +196,11 @@ XmlManager myManager = null;
 
 try {
     EnvironmentConfig envConf = new EnvironmentConfig();
-    envConf.setAllowCreate(true);         // If the environment does not
-                                          // exits, create it.
-    envConf.setInitializeCache(true);     // Turn on the shared memory
-                                          // region.
-    envConf.setInitializeLocking(true);   // Turn on the locking subsystem.
-    envConf.setInitializeLogging(true);   // Turn on the logging subsystem.
-    envConf.setTransactional(true);       // Turn on the transactional 
-                                          // subsystem.
-
+    envConf.setAllowCreate(true);         // 환경이 존재하지 않으면 작성
+    envConf.setInitializeCache(true);     // 공유 메모리 영역을 켬
+    envConf.setInitializeLocking(true);   // 잠금 하위 시스템을 켬
+    envConf.setInitializeLogging(true);   // 로깅 하위 시스템을 켬
+    envConf.setTransactional(true);       // 트랜잭션 하위 시스템을 켬
     myEnv = new Environment(envHome, envConf);
 
     XmlManagerConfig managerConfig = new XmlManagerConfig();
@@ -212,20 +208,20 @@ try {
     myManager = new XmlManager(myEnv, managerConfig);
 
 } catch (DatabaseException de) {
-    // Exception handling goes here
+    // 예외처리가 여기에 옴
 } catch (FileNotFoundException fnfe) {
-    // Exception handling goes here
+    // 예외처리가 여기에 옴
 } catch (XmlException e) {
-    // Exception handling goes here
+    // 예외처리가 여기에 옴
 } finally {
     try {
         if (myManager != null) {
             myManager.close();
         }
     } catch (XmlException ce) {
-        // Exception handling goes here
+        // 예외처리가 여기에 옴
     } catch (DatabaseException de) {
-        // Exception handling goes here
+        // 예외처리가 여기에 옴
     }
 } 
 ```
