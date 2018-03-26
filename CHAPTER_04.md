@@ -54,4 +54,60 @@
 
     문서의 이름을 설정하지 않고 `XmlDocumentConfig.setGenerateName(true)`을 사용하지 않으면 `BDB XML`은 `XmlException.UNIQUE_ERROR`를 발생시킨다.
 
+`XmlContainer.putDocument()`에 제공한 내용을 읽고 유효성을 검사한다. 기본적으로 이것은 문서가 참조할 수 있는 스키마 또는 `DTD`를 포함한다. 이로 인해 성능 문제가 발생할 수 있으므로 `BDB XML`에서 `XmlDocumentConfig.setWellFormedOnly()`를 `true`로 설정하여 문서 본문 자체를 검사한 다음 해당 객체를 `XmlContainer.putDocument()`에 전달할 수 있다. 그러나 이 옵션을 사용하면 문서가 스키마 또는 `DTD`에서 온 정보를 참조할 경우 구문 분석 오류가 발생한다.
 
+또한 문서가 있는 경우 공유 텍스트 엔티티가 있는 컨테이너에 저장되는 동안 기본 `XML`파서는 인덱싱 목적으로 확장하려고 시도한다. 따라서 로드 타임에 문서에 포함된 엔티티를 확인할 수 있어야 한다.
+
+예를 들어 문자열에 보관된 문서를 추가하려면 다음과 같이 하시오:
+
+```java
+package dbxml.gettingStarted;
+
+import com.sleepycat.dbxml.XmlContainer;
+import com.sleepycat.dbxml.XmlException;
+import com.sleepycat.dbxml.XmlManager;
+
+...
+
+XmlManager myManager = null;
+XmlContainer myContainer = null;
+
+// The document
+String docString = "<a_node><b_node>Some text</b_node></a_node>";
+
+// The document's name.
+String docName = "testDoc1";
+
+try {
+    myManager = new XmlManager();
+    // Assumes the container currently exists.
+
+    myContainer = 
+        myManager.openContainer("container.bdbxml");
+
+    // Do the actual put
+    myContainer.putDocument(docName,     // The document's name
+                            docString,   // The actual document, 
+                                         // in a string.
+                            null);       // XmlDocumentConfig object
+
+} catch (XmlException e) {
+    // Error handling goes here. You may want to check
+    // for XmlException.UNIQUE_ERROR, which is raised
+    // if a document with that name already exists in
+    // the container. If this exception is thrown, 
+    // try the put again with a different name.
+} finally {
+    try {
+        if (myContainer != null) {
+            myContainer.close();
+        }
+
+        if (myManager != null) {
+            myManager.close();
+        }
+    } catch (XmlException ce) {
+        // Exception handling goes here
+    }
+} 
+```
