@@ -133,4 +133,100 @@ try {
 
 두 경우 모두 `XmlManager`생성자에 기본 컨테이너와 관련하여 해당 객체의 동작을 제어하는 `XmlManagerConfig`객체를 전달할 수 있다. 이 속성은 기본 환경이나 데이터베이스에 직적 전달되지 않는다. 구성 방법은 다음과 같다.
 
+* `XmlManagerConfig.setAllowAutoOpen()`
+
+    `true`로 설정하면 생성되었지만 열지 않은 컨테이너를 참조하는 `XQuery`쿼리는 쿼리기간동안 자동으로 컨테이너를 열게한다.
+
+* `XmlManagerConfig.setAdoptEnvironment()`
+
+    `true`로 설정하면 `XmlManager`가 닫힐 때 인스턴스화 된 환경 개체가 닫힌다.
+
+* `XmlManagerConfig.setAllowExternalAccess()`
+
+    `true`로 설정하면 `BDB XML`내부에서 실행되는 `XQuery`쿼리가 외부 소스(url, 파일 등)에 엑세스 할 수 있다.
+
+예를 들어, 기본 환경에서 `XmlManager`를 인스턴스화하려면 다음을 수행해야 한다:
+
+```java
+
+package dbxml.gettingStarted;
+
+import com.sleepycat.dbxml.XmlException;
+import com.sleepycat.dbxml.XmlManager;
+
+...
+
+XmlManager myManager = null;
+try {
+    myManager = new XmlManager();
+} catch(XmlException e) {
+    // Exception handling goes here
+} finally() {
+    try {
+        if(myManager != null) {
+            myManager.close();
+        }
+    } catch(XmlException ce) {
+        // Exception handling goes here
+    }
+]
+```
+명시적 환경 객체를 사용하여 `XmlManager`를 인스턴스화하려면 다음을 수행해야 한다:
+
+```java
+
+package dbxml.gettingStarted;
+
+import com.sleepycat.db.DatabaseException;
+import com.sleepycat.db.Environment;
+import com.sleepycat.db.EnvironmentConfig;
+
+import com.sleepycat.dbxml.XmlException;
+import com.sleepycat.dbxml.XmlManager;
+import com.sleepycat.dbxml.XmlManagerConfig;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+
+...
+
+Environment myEnv = null;
+File envHome = new File("/export1/testEnv");
+XmlManager myManager = null;
+
+try {
+    EnvironmentConfig envConf = new EnvironmentConfig();
+    envConf.setAllowCreate(true);         // If the environment does not
+                                          // exits, create it.
+    envConf.setInitializeCache(true);     // Turn on the shared memory
+                                          // region.
+    envConf.setInitializeLocking(true);   // Turn on the locking subsystem.
+    envConf.setInitializeLogging(true);   // Turn on the logging subsystem.
+    envConf.setTransactional(true);       // Turn on the transactional 
+                                          // subsystem.
+
+    myEnv = new Environment(envHome, envConf);
+
+    XmlManagerConfig managerConfig = new XmlManagerConfig();
+    managerConfig.setAdoptEnvironment(true);
+    myManager = new XmlManager(myEnv, managerConfig);
+
+} catch (DatabaseException de) {
+    // Exception handling goes here
+} catch (FileNotFoundException fnfe) {
+    // Exception handling goes here
+} catch (XmlException e) {
+    // Exception handling goes here
+} finally {
+    try {
+        if (myManager != null) {
+            myManager.close();
+        }
+    } catch (XmlException ce) {
+        // Exception handling goes here
+    } catch (DatabaseException de) {
+        // Exception handling goes here
+    }
+} 
+```
 
