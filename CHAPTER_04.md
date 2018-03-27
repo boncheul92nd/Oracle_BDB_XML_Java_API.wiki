@@ -164,3 +164,74 @@ try {
 } 
 ```
 
+## 이벤트 작성자를 사용하여 문서 만들기
+
+이전 섹션에서는 디스크에서 해당 문서를 읽거나 문서를 문자열 객체로 제공하여 컨테이너에 문서를 로드하는 방법을 설명했다. `XmlManager`객체에 문서를 저장하는 `XmlEventWriter` 클래스 개체를 사용하여 문서를 구성할 수 있다. 그런 다음 이전 섹션에서 설명한대로 해당 `XmlDocument`개체를 컨테이너에 저장할 수 있다.
+
+`XmlEventWriter`는 문서의 개별 섹션을 설명할 수 있는 메소드를 제공한다. 예를 들어 `SAX`파서를 사용ㅎ여 문서를 파싱하고 파서가 컨테이너에 발견한 정보를 쓰고 싶을 때 유용하다.
+
+이벤트 작성자를 사용하려면 다음을 수행한다:
+
+1. `XmlDocument`객체를 생성한다.
+
+2. `XmlDocument.setName()`메소드를 사용하여 이름 지정
+
+3. `XmlContainer.putDocumentAsEventWriter()`메소드를 사용하여 컨테이너에 문서를 넣는다. 현재 문서가 비어있기 때문에 이 시점에서 실제로 문서 데이터를 작성하지 않았다.
+
+    이 메소드는 `XmlEventWriter`객체를 반환한다.
+
+4. `XmlEventWriter`개체를 사용하여 새 문서를 시작한다. 이 작업은 `XmlEventWriter.writeStartDocument()`메소드를 사용하여 수행할 수 있다. 이 메소드를 사용하면 해당 인코딩과 `XML`버전 식별과 같은 `XML`문서에 대한 정보를 설명할 수 있다.
+
+5. 문서를 시작하면 시작 및 끝 요소, 특성, 처리 명령, 텍스트, `CDATA`, `XML`문서에 배치할 것으로 예상되는 다른 모든 기능을 작성할 수 있다. `XmlEventWriter`는 이러한 작업을 수행할 수 있는 메소드를 제공한다.
+
+6. 문서를 완성했으면 `XmlEventWriter.close()`메소드를 사용하여 문서를 닫는다. 이것으로 3단계에서 시작한 컨테이너 삽입 작업이 완료된다.
+
+예를 들어 컨테이너에 다음 문서를 작성하려 한다고 가정한다:
+
+```xml
+<a>
+<b a1="one" b2="two">b node text</b>
+<c>c node text</c>
+</a> 
+```
+
+그러면 다음 코드 조작이 이 작업을 수행한다:
+
+```java
+
+         // 간결성을 위해 관리자와 컨테이너 열기가 생략됨
+
+         // 새로운 도큐먼트 생성
+         XmlDocument doc = mgr.createDocument();
+         doc.setName(dname);
+
+         XmlEventWriter writer = 
+            container.putDocumentAsEventWriter(doc);
+         writer.writeStartDocument(null, null, null); // XML 선언 없음
+
+        // 문서의 루트 노드를 작성하시오. 접두어나 속성은 없다. 이 노드는 비어있지 않다
+        writer.writeStartElement("a", null, null, 0, false);
+
+        // 새로운 시작 요소를 작성하시오. 이번에는 b노드이다
+        // 이것은 두 개의 속성값을 가지며 내용도 비어있지 않다.
+        writer.writeStartElement("b", null, null, 2, false);
+        // b노드에 a1 및 b2 속성을 작성하시오
+        writer.writeAttribute("a1", null, null, "one", true);
+        writer.writeAttribute("b2", null, null, "two", true);
+        // b노드의 내용을 작성하시오. 이 텍스트애는 11개의 문자가 있으며, 이 정보를 메소드에 제공함
+        writer.writeText(XmlManager.Characters, "b node text", 11);
+        // b노드 끝내기
+        writer.writeEndElement("b", null, null);
+        // c노드를 시작하시오. 이 노드에는 속성값이 없음
+        writer.writeStartElement("c", null, null, 0, false);
+        // c노드의 내용을 작성하시오
+        writer.writeText(XmlManager.Characters, "c node text", 11);
+        // c노드 끝내고 a(root)노드 끝내기
+        writer.writeEndElement("c", null, null);
+        writer.writeEndElement("a", null, null);
+
+        // 도큐먼트 끝내기
+        writer.writeEndDocument();
+        // 도큐먼트 닫기
+        writer.close();
+```
