@@ -108,3 +108,58 @@ try {
     }
 } 
 ```
+
+입력 스트림에서 문서를 로드하기 위해 코드는 `XmlManager`에서 적절한 메소드를 사용하여 스트림을 가져오는 것을 제외하고는 동일하다. 예를 들어, 디스크 파일에서 직접 `XmlDocument`를 로드하려면:
+
+```java
+
+package dbxml.gettingStarted;
+
+import com.sleepycat.dbxml.XmlContainer;
+import com.sleepycat.dbxml.XmlException;
+import com.sleepycat.dbxml.XmlInputStream;
+import com.sleepycat.dbxml.XmlManager;
+
+...
+
+XmlManager myManager = null;
+XmlContainer myContainer = null;
+
+// 도큐먼트
+String docString = "/export/testdoc1.xml";
+
+// 도큐먼트 이름
+String docName = "testDoc1";
+
+try {
+    myManager = new XmlManager();
+    
+// 컨테이너가 현재 존재한다고 가정한다
+    myContainer = myManager.openContainer("container.bdbxml");
+
+    // 입력스트림을 가져옴
+    XmlInputStream theStream = myManager.createLocalFileInputStream(fileName);
+
+    // 실제 put을 실행
+    myContainer.putDocument(docName,     // 도큐먼트의 이름
+                            docString,   // 실제 도큐먼트의 문자열
+                            null);       // XmlDocumentConfig 객체
+} catch (XmlException e) {
+    // 오류 처리가 여기에 옴
+    // 해당 이름의 문서가 컨테이너에 이미 있는 경우 발생하는 
+    // XmlException.UNIQUE_ERROR를 확인할 수 있다
+    // 이 예외가 thorw되면 다른 이름으로 다시 put을 시도하시오
+} finally {
+    try {
+        if (myContainer != null) {
+            myContainer.close();
+        }
+
+        if (myManager != null) {
+            myManager.close();
+        }
+    } catch (XmlException ce) {
+        // Exception handling goes here
+    }
+} 
+```
