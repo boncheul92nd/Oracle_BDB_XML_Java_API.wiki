@@ -159,7 +159,8 @@ try {
             myManager.close();
         }
     } catch (XmlException ce) {
-        // Exception handling goes here
+        // 예외처리가 여기에 옴
     }
 } 
 ```
+
