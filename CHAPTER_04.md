@@ -72,31 +72,28 @@ import com.sleepycat.dbxml.XmlManager;
 XmlManager myManager = null;
 XmlContainer myContainer = null;
 
-// The document
+// 도큐먼트
 String docString = "<a_node><b_node>Some text</b_node></a_node>";
 
-// The document's name.
+// 도큐먼트의 이름
 String docName = "testDoc1";
 
 try {
     myManager = new XmlManager();
-    // Assumes the container currently exists.
 
-    myContainer = 
-        myManager.openContainer("container.bdbxml");
+    // 컨테이너가 현재 존재한다고 가정한다
+    myContainer = myManager.openContainer("container.bdbxml");
 
-    // Do the actual put
-    myContainer.putDocument(docName,     // The document's name
-                            docString,   // The actual document, 
-                                         // in a string.
-                            null);       // XmlDocumentConfig object
+    // 실제 put을 실행
+    myContainer.putDocument(docName,     // 도큐먼트의 이름
+                            docString,   // 실제 도큐먼트의 문자열
+                            null);       // XmlDocumentConfig 객체
 
 } catch (XmlException e) {
-    // Error handling goes here. You may want to check
-    // for XmlException.UNIQUE_ERROR, which is raised
-    // if a document with that name already exists in
-    // the container. If this exception is thrown, 
-    // try the put again with a different name.
+    // 오류 처리가 여기에 옴
+    // 해당 이름의 문서가 컨테이너에 이미 있는 경우 발생하는 
+    // XmlException.UNIQUE_ERROR를 확인할 수 있다
+    // 이 예외가 thorw되면 다른 이름으로 다시 put을 시도하시오
 } finally {
     try {
         if (myContainer != null) {
