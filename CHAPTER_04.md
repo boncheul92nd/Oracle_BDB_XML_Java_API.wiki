@@ -218,7 +218,8 @@ try {
         // b노드에 a1 및 b2 속성을 작성하시오
         writer.writeAttribute("a1", null, null, "one", true);
         writer.writeAttribute("b2", null, null, "two", true);
-        // b노드의 내용을 작성하시오. 이 텍스트애는 11개의 문자가 있으며, 이 정보를 메소드에 제공함
+        // b노드의 내용을 작성하시오. 이 텍스트에는 11개의 
+        // 문자가 있으며, 이 정보를 메소드에 제공함
         writer.writeText(XmlManager.Characters, "b node text", 11);
         // b노드 끝내기
         writer.writeEndElement("b", null, null);
